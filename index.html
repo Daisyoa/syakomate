@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>シャコメイト｜車庫証明・出張封印・自動車登録の行政書士マッチング</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1b2e45;
+    --blue: #1a6cf7;
+    --blue-light: #4d94ff;
+    --accent: #ff6b2b;
+    --accent2: #00c48c;
+    --surface: #f4f7fb;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1a2332;
+    --muted: #6b7a8d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    margin: 0;
+  }
+  .dm { font-family: 'DM Sans', sans-serif; }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+  .logo-badge {
+    background: var(--accent);
+    color: white;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3558 60%, #1e4b7a 100%);
+    padding: 48px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -120px; top: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,108,247,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #a5c8ff;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .search-box {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    padding: 24px;
+    margin-top: 28px;
+  }
+  .search-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+  .search-field {
+    flex: 1;
+    min-width: 140px;
+  }
+  .search-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .search-field select, .search-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    background: white;
+    color: var(--text);
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7a8d' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+  .search-field select:focus, .search-field input:focus {
+    outline: none;
+    border-color: var(--blue);
+  }
+  .btn-search {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    align-self: flex-end;
+  }
+  .btn-search:hover { background: #e5581a; transform: translateY(-1px); }
+
+  /* FILTER CHIPS */
+  .filter-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 14px 0 8px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1.5px solid var(--border);
+    background: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    color: var(--text);
+  }
+  .chip:hover { border-color: var(--blue); color: var(--blue); background: #f0f6ff; }
+  .chip.active { background: var(--blue); color: white; border-color: var(--blue); }
+  .chip.active-green { background: var(--accent2); color: white; border-color: var(--accent2); }
+  .chip.active-orange { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* SORT BAR */
+  .sort-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sort-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1.5px solid var(--border);
+    background: white;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    color: var(--muted);
+  }
+  .sort-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .sort-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+  /* RESULT HEADER */
+  .result-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 4px;
+  }
+  .result-count { font-size: 14px; color: var(--muted); }
+  .result-count strong { color: var(--text); font-size: 18px; font-weight: 900; }
+
+  /* CARD GRID */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+    padding-bottom: 60px;
+  }
+
+  /* LAWYER CARD */
+  .lawyer-card {
+    background: white;
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    position: relative;
+  }
+  .lawyer-card:hover {
+    box-shadow: 0 8px 32px rgba(26,108,247,0.12);
+    transform: translateY(-3px);
+    border-color: #b8d4ff;
+  }
+  .card-badge {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    z-index: 2;
+  }
+  .card-badge.green { background: var(--accent2); }
+  .card-badge.blue { background: var(--blue); }
+
+  .card-top {
+    padding: 20px 20px 14px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .avatar {
+    width: 68px; height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 3px solid var(--border);
+    background: #e9eef5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 900;
+    color: white;
+  }
+  .card-info { flex: 1; min-width: 0; }
+  .card-name { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+  .card-area { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .stars { color: #f4a20a; font-size: 13px; letter-spacing: 1px; }
+  .rating-num { font-size: 14px; font-weight: 800; color: var(--text); }
+  .review-cnt { font-size: 12px; color: var(--muted); }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+  }
+  .tag-blue { background: #e8f0ff; color: #1a5fd4; }
+  .tag-green { background: #e6faf2; color: #00956d; }
+  .tag-orange { background: #fff0e8; color: #d44f00; }
+  .tag-gray { background: #f0f2f5; color: #5a6475; }
+  .tag-yellow { background: #fffbe6; color: #b07d00; }
+
+  /* STATS ROW */
+  .card-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item {
+    padding: 10px 8px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-val { font-size: 18px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+  .stat-val span { font-size: 11px; font-weight: 600; }
+  .stat-label { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+  /* POLICE TABLE */
+  .police-table {
+    padding: 12px 16px;
+    background: #f8fafb;
+    border-bottom: 1px solid var(--border);
+  }
+  .police-table-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .police-rows { display: flex; flex-direction: column; gap: 4px; }
+  .police-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  .police-name { color: var(--muted); }
+  .police-price { font-weight: 800; color: var(--navy); font-size: 13px; }
+  .price-badge {
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    margin-left: 4px;
+  }
+  .price-badge.cheap { background: #e6faf2; color: #00956d; }
+  .price-badge.high { background: #fff0e8; color: #d44f00; }
+
+  /* META ROW */
+  .card-meta {
+    padding: 10px 16px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #f0f4fa;
+    color: var(--muted);
+  }
+  .meta-pill.ok { background: #e6faf2; color: #00956d; }
+  .meta-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* CTA */
+  .card-cta {
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn-primary {
+    flex: 1;
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .btn-primary:hover { background: #1257d4; }
+  .btn-line {
+    background: #06c755;
+    color: white;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-line:hover { background: #05a848; }
+  .response-time {
+    font-size: 11px;
+    color: var(--accent2);
+    font-weight: 700;
+    text-align: center;
+    padding: 0 0 10px;
+  }
+  .response-time .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); margin-right: 4px; animation: blink 1.4s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,27,42,0.72);
+    z-index: 200;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 16px;
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 680px;
+    margin: auto;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  .modal-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3558 100%);
+    padding: 28px 28px 22px;
+    color: white;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-tabs {
+    display: flex;
+    border-bottom: 2px solid var(--border);
+    background: white;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .modal-tab {
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.15s;
+  }
+  .modal-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+  .modal-body { padding: 24px; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* CONTACT MODAL */
+  .contact-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,27,42,0.75);
+    z-index: 300;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .contact-overlay.open { display: flex; }
+  .contact-sheet {
+    background: white;
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-width: 540px;
+    padding: 28px;
+    animation: sheetIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes sheetIn { from { transform:translateY(100%); } to { transform:translateY(0); } }
+  .contact-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .contact-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+  .contact-options { display: flex; flex-direction: column; gap: 12px; }
+  .contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: white;
+    font-family: 'Noto Sans JP', sans-serif;
+    text-align: left;
+    width: 100%;
+  }
+  .contact-btn:hover { border-color: var(--blue); background: #f4f8ff; transform: scale(1.01); }
+  .contact-btn.line { border-color: #06c755; }
+  .contact-btn.line:hover { background: #f0fff6; }
+  .contact-btn-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .contact-btn-text strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+  .contact-btn-text span { font-size: 12px; color: var(--muted); }
+  .now-badge { background: var(--accent); color: white; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; margin-left: 8px; }
+
+  /* COMPARE BAR */
+  .compare-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--navy);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 90;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.34,1.2,0.64,1);
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.2);
+  }
+  .compare-bar.visible { transform: translateY(0); }
+  .compare-slots { display: flex; gap: 10px; align-items: center; }
+  .compare-slot {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.5);
+    font-size: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    overflow: hidden;
+  }
+  .compare-slot.filled { border-style: solid; border-color: var(--blue); }
+  .btn-compare {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  /* REVIEW CARD */
+  .review-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .review-item:last-child { border-bottom: none; }
+  .review-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .review-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .review-name { font-weight: 700; font-size: 13px; }
+  .review-date { font-size: 11px; color: var(--muted); margin-left: auto; }
+  .review-text { font-size: 13px; line-height: 1.7; color: var(--text); }
+  .review-type-tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 3px; background: var(--surface); color: var(--muted); }
+
+  /* FLOW */
+  .flow-step { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
+  .flow-num { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: white; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .flow-body strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .flow-body p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6; }
+
+  /* COMPARE MODAL */
+  .compare-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,27,42,0.82);
+    z-index: 400;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 16px;
+    overflow-y: auto;
+  }
+  .compare-modal-overlay.open { display: flex; }
+  .compare-modal {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 900px;
+    overflow-x: auto;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+    animation: modalIn 0.25s ease;
+    margin: auto;
+  }
+  .cmp-table { width: 100%; border-collapse: collapse; }
+  .cmp-table th, .cmp-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; min-width: 160px; }
+  .cmp-table th { background: var(--surface); font-weight: 700; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .cmp-table td:first-child { font-weight: 700; color: var(--muted); font-size: 12px; background: #fafbfc; }
+  .cmp-best { color: var(--accent2); font-weight: 900; }
+  .cmp-avatar { width: 52px; height: 52px; border-radius: 50%; font-size: 22px; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; }
+  .cmp-name { font-weight: 800; font-size: 14px; text-align: center; }
+
+  /* UTIL */
+  .section-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+  .badge-new { background: #ff3c5f; color: white; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 4px; }
+  
+  /* Responsive */
+  @media(max-width:640px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .search-row { flex-direction: column; }
+    .search-field { min-width: 100%; }
+    .hero { padding: 28px 0 0; }
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar { height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 2px; background: var(--blue); transition: width 0.5s; }
+  .progress-fill.green { background: var(--accent2); }
+  .progress-fill.orange { background: var(--accent); }
+
+  /* AVAILABLE NOW indicator */
+  .avail-now {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent2);
+    padding: 6px 14px;
+    background: #e6faf2;
+    border-radius: 0;
+    border-top: 1px solid #cdf2e5;
+  }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); position: relative; }
+  .pulse::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--accent2); animation: pulse-ring 1.5s ease-out infinite; opacity: 0; }
+  @keyframes pulse-ring { 0%{transform:scale(0.8);opacity:0.8} 100%{transform:scale(1.6);opacity:0} }
+
+  .skeleton { background: linear-gradient(90deg, #f0f2f5 25%, #e4e8ee 50%, #f0f2f5 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 6px; }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="text-white font-black text-xl tracking-tight">🚗 シャコメイト</span>
+      <span class="logo-badge">BETA</span>
+    </div>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+      <a href="#" class="hover:text-white transition">行政書士登録</a>
+      <a href="#" class="hover:text-white transition">料金相場</a>
+      <a href="#" class="hover:text-white transition">ご利用ガイド</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button class="text-sm text-slate-300 hover:text-white font-semibold px-3 py-1.5">ログイン</button>
+      <button class="bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold px-4 py-1.5 rounded-lg transition">無料で依頼</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="hero-tag">
+      <span>⚡</span><span>埼玉県・東京都 <strong>312名</strong>の行政書士が登録中</span>
+    </div>
+    <h1 class="text-3xl md:text-4xl font-black text-white leading-tight mb-3">
+      車庫証明・出張封印を<br>
+      <span style="color:#60aaff;">比較して、すぐ頼める。</span>
+    </h1>
+    <p class="text-slate-300 text-sm mb-2">紹介だけでは比較できなかった時代は終わり。<br>実績・料金・対応スピードで、あなたに最適な一人を見つけよう。</p>
+    
+    <div class="search-box">
+      <div class="search-row">
+        <div class="search-field">
+          <label>都道府県</label>
+          <select id="sel-pref">
+            <option value="">▼ 選択してください</option>
+            <option value="saitama" selected>埼玉県</option>
+            <option value="tokyo">東京都</option>
+            <option value="kanagawa">神奈川県</option>
+            <option value="chiba">千葉県</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>警察署名</label>
+          <select id="sel-police">
+            <option value="">▼ すべて</option>
+            <option value="omiya">大宮警察署</option>
+            <option value="urawa">浦和警察署</option>
+            <option value="kawaguchi">川口警察署</option>
+            <option value="tokorozawa">所沢警察署</option>
+            <option value="kasukabe">春日部警察署</option>
+            <option value="koshigaya">越谷警察署</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>対応業務</label>
+          <select id="sel-service">
+            <option value="">▼ すべて</option>
+            <option value="garage">車庫証明</option>
+            <option value="seal">出張封印</option>
+            <option value="transfer">名義変更</option>
+            <option value="oss">OSS申請</option>
+          </select>
+        </div>
+        <div class="search-field" style="max-width:110px">
+          <label>最短対応</label>
+          <select id="sel-days">
+            <option value="">▼ 指定なし</option>
+            <option value="1">当日</option>
+            <option value="2">翌日以内</option>
+            <option value="3">3日以内</option>
+          </select>
+        </div>
+        <button class="btn-search" onclick="doSearch()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          検索する
+        </button>
+      </div>
+    </div>
+    
+    <!-- QUICK FILTER CHIPS -->
+    <div class="filter-chips">
+      <span class="text-xs text-slate-400 font-bold self-center mr-1">絞込:</span>
+      <span class="chip active" onclick="toggleChip(this, 'nowavail')">⚡ 即日対応</span>
+      <span class="chip" onclick="toggleChip(this, 'weekend')">📅 土日対応</span>
+      <span class="chip" onclick="toggleChip(this, 'line')">💬 LINE対応</span>
+      <span class="chip" onclick="toggleChip(this, 'corp')">🏢 法人対応</span>
+      <span class="chip" onclick="toggleChip(this, 'oss')">💻 OSS</span>
+      <span class="chip" onclick="toggleChip(this, 'female')">👩 女性対応</span>
+      <span class="chip" onclick="toggleChip(this, 'english')">🌏 外国語</span>
+      <span class="chip" onclick="toggleChip(this, 'cheap')" style="background:#fff0e8;border-color:#ffb38a;color:#c44700;">💴 ～8,000円</span>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="max-w-7xl mx-auto px-4 pt-4">
+
+  <!-- SORT + RESULT META -->
+  <div class="result-meta">
+    <div class="result-count"><strong id="result-num">18</strong> 名の行政書士が見つかりました</div>
+    <label class="text-xs text-slate-400 font-bold hidden md:flex items-center gap-2">
+      <input type="checkbox" id="chk-compare" onchange="toggleCompareMode()" class="rounded"> 比較モード
+    </label>
+  </div>
+  <div class="sort-bar">
+    <span class="text-xs text-slate-500 font-bold mr-1">並替:</span>
+    <button class="sort-btn active" onclick="setSort(this,'recommend')">⭐ おすすめ順</button>
+    <button class="sort-btn" onclick="setSort(this,'cheap')">💴 最安順</button>
+    <button class="sort-btn" onclick="setSort(this,'record')">🏆 実績件数順</button>
+    <button class="sort-btn" onclick="setSort(this,'speed')">⚡ レスポンス速度</button>
+    <button class="sort-btn" onclick="setSort(this,'deadline')">📅 最短納期順</button>
+    <button class="sort-btn" onclick="setSort(this,'repeat')">🔄 リピート率順</button>
+  </div>
+
+  <!-- CARD GRID -->
+  <div class="card-grid" id="card-grid">
+    <!-- Cards injected by JS -->
+  </div>
+</main>
+
+<!-- COMPARE BAR -->
+<div class="compare-bar" id="compare-bar">
+  <div class="flex items-center gap-3">
+    <span class="text-white text-sm font-bold">比較中:</span>
+    <div class="compare-slots">
+      <div class="compare-slot" id="cslot-0" onclick="removeCompare(0)">+</div>
+      <div class="compare-slot" id="cslot-1" onclick="removeCompare(1)">+</div>
+      <div class="compare-slot" id="cslot-2" onclick="removeCompare(2)">+</div>
+    </div>
+    <span class="text-slate-400 text-xs">最大3名まで比較</span>
+  </div>
+  <button class="btn-compare" onclick="openCompareModal()">一覧比較 →</button>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-header" id="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="flex items-center gap-4">
+        <div class="avatar text-3xl" id="modal-avatar" style="width:72px;height:72px;"></div>
+        <div>
+          <div class="text-lg font-black text-white mb-1" id="modal-name"></div>
+          <div class="text-sm text-blue-200 mb-2" id="modal-area"></div>
+          <div id="modal-tags" class="flex gap-2 flex-wrap"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-tabs">
+      <div class="modal-tab active" onclick="switchTab(this,'profile')">プロフィール</div>
+      <div class="modal-tab" onclick="switchTab(this,'police')">警察署別料金</div>
+      <div class="modal-tab" onclick="switchTab(this,'reviews')">クチコミ</div>
+      <div class="modal-tab" onclick="switchTab(this,'flow')">依頼の流れ</div>
+      <div class="modal-tab" onclick="switchTab(this,'docs')">必要書類</div>
+      <div class="modal-tab" onclick="switchTab(this,'faq')">よくある質問</div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="p-4 border-t border-gray-100 flex gap-3">
+      <button class="btn-primary" onclick="openContactSheet()">📋 依頼・相談する</button>
+      <button class="btn-line" onclick="openContactSheet()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINE
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT SHEET -->
+<div class="contact-overlay" id="contact-overlay" onclick="handleContactOverlay(event)">
+  <div class="contact-sheet">
+    <div class="contact-title" id="contact-name">相談・依頼する</div>
+    <div class="contact-sub">ご希望の連絡方法を選んでください。<strong>平均○分以内</strong>に折り返します。</div>
+    <div class="contact-options">
+      <button class="contact-btn line" onclick="alert('LINE連携 (実装時に接続)')">
+        <div class="contact-btn-icon" style="background:#e6fff0;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#06c755"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        </div>
+        <div class="contact-btn-text">
+          <strong>LINEで相談する<span class="now-badge">今すぐ</span></strong>
+          <span>トーク画面でそのまま相談できます</span>
+        </div>
+      </button>
+      <button class="contact-btn" onclick="alert('Googleフォームを開きます (実装時)')">
+        <div class="contact-btn-icon" style="background:#e8f0ff;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a6cf7" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M8 8h8M8 16h5"/></svg>
+        </div>
+        <div class="contact-btn-text">
+          <strong>フォームで依頼する</strong>
+          <span>車庫証明・書類情報を入力して送信</span>
+        </div>
+      </button>
+      <button class="contact-btn" onclick="alert('電話発信 (実装時)')">
+        <div class="contact-btn-icon" style="background:#fff3e8;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e55c00" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        </div>
+        <div class="contact-btn-text">
+          <strong>電話する</strong>
+          <span>営業時間内に直接つながります</span>
+        </div>
+      </button>
+    </div>
+    <button onclick="closeContactSheet()" class="w-full mt-4 py-3 text-sm text-slate-400 font-bold">閉じる</button>
+  </div>
+</div>
+
+<!-- COMPARE MODAL -->
+<div class="compare-modal-overlay" id="compare-modal-overlay" onclick="handleCompareOverlay(event)">
+  <div class="compare-modal">
+    <div class="p-5 flex items-center justify-between border-b border-gray-100">
+      <div>
+        <div class="font-black text-lg">行政書士 比較表</div>
+        <div class="text-xs text-slate-400 mt-1">選んだ行政書士を比較しています</div>
+      </div>
+      <button onclick="closeCompareModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="cmp-table" id="compare-table"></table>
+    </div>
+    <div class="p-5 border-t border-gray-100 flex gap-3 justify-end">
+      <button onclick="closeCompareModal()" class="px-5 py-2 rounded-lg border border-gray-200 text-sm font-bold text-slate-500 hover:bg-gray-50">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ──────────────────────────────────────────────
+// DUMMY DATA
+// ──────────────────────────────────────────────
+const lawyers = [
+  {
+    id: 1,
+    name: "田中 誠司",
+    emoji: "👨‍💼",
+    color: "#1a6cf7",
+    area: "埼玉県さいたま市・川口市・戸田市",
+    policeStations: [
+      { name: "大宮警察署", price: 8000, tag: "cheap" },
+      { name: "浦和警察署", price: 9500 },
+      { name: "川口警察署", price: 7800, tag: "cheap" },
+    ],
+    services: ["車庫証明", "出張封印", "名義変更", "OSS"],
+    record: 1842,
+    garageRecord: 1200,
+    sealRecord: 420,
+    responseTime: "平均32分",
+    minDays: 1,
+    repeatRate: 87,
+    rating: 4.9,
+    reviews: 312,
+    career: "元ディーラー勤務・自動車販売10年",
+    tags: ["即日対応", "土日OK", "LINE", "法人対応", "OSS"],
+    line: true, form: true,
+    hours: "平日 8:00〜21:00 / 土日祝 9:00〜18:00",
+    weekend: true,
+    corp: true,
+    badge: "人気No.1",
+    badgeColor: "",
+    available: true,
+    bio: "元自動車ディーラー勤務10年の経験を活かし、車庫証明・出張封印業務に特化。年間1,800件超の実績で埼玉県内トップクラス。中古車販売店との継続契約多数。法人顧客の一括処理にも対応。",
+    faq: [
+      { q: "申請から何日で完了しますか？", a: "大宮・浦和警察署は最短翌日から3日以内。証明書の受取日をご指定頂けます。" },
+      { q: "法人の一括依頼は可能ですか？", a: "月次一括処理、アカウント別管理、領収書発行対応など法人向けプランをご用意しています。" },
+      { q: "出張封印に対応していますか？", a: "埼玉・東京エリア全域で対応。ディーラー・中販店への出張も可能です。" },
+    ]
+  },
+  {
+    id: 2,
+    name: "佐藤 美咲",
+    emoji: "👩‍💼",
+    color: "#7c3aed",
+    area: "埼玉県所沢市・入間市・狭山市",
+    policeStations: [
+      { name: "所沢警察署", price: 8500 },
+      { name: "入間警察署", price: 8200, tag: "cheap" },
+      { name: "狭山警察署", price: 9000 },
+    ],
+    services: ["車庫証明", "名義変更"],
+    record: 654,
+    garageRecord: 510,
+    sealRecord: 0,
+    responseTime: "平均18分",
+    minDays: 1,
+    repeatRate: 91,
+    rating: 4.8,
+    reviews: 98,
+    career: "行政書士資格10年・女性専門対応",
+    tags: ["即日対応", "女性対応", "LINE", "土日OK"],
+    line: true, form: true,
+    hours: "平日 9:00〜19:00 / 土曜 9:00〜17:00",
+    weekend: true,
+    corp: false,
+    badge: "⚡ 最速応答",
+    badgeColor: "green",
+    available: true,
+    bio: "女性の行政書士として、女性経営者・個人の方にも安心してご相談いただけます。わかりやすい説明と丁寧な対応でリピート率91%を誇ります。",
+    faq: [
+      { q: "女性の依頼者への配慮はありますか？", a: "はい、私自身が女性ですので安心してお任せください。LINEでのやりとりが中心です。" },
+    ]
+  },
+  {
+    id: 3,
+    name: "山本 健一",
+    emoji: "👨‍⚖️",
+    color: "#0d9488",
+    area: "埼玉県越谷市・草加市・松伏町",
+    policeStations: [
+      { name: "越谷警察署", price: 7500, tag: "cheap" },
+      { name: "草加警察署", price: 8000, tag: "cheap" },
+      { name: "春日部警察署", price: 8800 },
+    ],
+    services: ["車庫証明", "出張封印", "OSS"],
+    record: 2301,
+    garageRecord: 1680,
+    sealRecord: 580,
+    responseTime: "平均1.2時間",
+    minDays: 2,
+    repeatRate: 78,
+    rating: 4.7,
+    reviews: 445,
+    career: "行政書士資格15年・OSS申請専門",
+    tags: ["OSS専門", "法人対応", "出張封印", "Googleフォーム"],
+    line: false, form: true,
+    hours: "平日 9:00〜18:00",
+    weekend: false,
+    corp: true,
+    badge: "🏆 実績最多",
+    badgeColor: "blue",
+    available: false,
+    bio: "埼玉東部エリア最多実績。OSS申請に特化しており、ディーラー・中古車販売店からの法人契約多数。Googleフォームによる完全オンライン受付で、書類のやりとりもスムーズ。",
+    faq: [
+      { q: "OSSとは何ですか？", a: "国土交通省の自動車登録申請をオンラインで行うシステムです。費用や時間を大幅に削減できます。" },
+      { q: "土日は対応していますか？", a: "現在平日のみの対応となります。緊急時はご相談ください。" },
+    ]
+  },
+  {
+    id: 4,
+    name: "鈴木 拓也",
+    emoji: "🧑‍💻",
+    color: "#ea580c",
+    area: "埼玉県川越市・鶴ヶ島市・日高市",
+    policeStations: [
+      { name: "川越警察署", price: 8500 },
+      { name: "鶴ヶ島警察署", price: 8200, tag: "cheap" },
+    ],
+    services: ["車庫証明", "出張封印", "名義変更"],
+    record: 988,
+    garageRecord: 720,
+    sealRecord: 210,
+    responseTime: "平均45分",
+    minDays: 2,
+    repeatRate: 82,
+    rating: 4.6,
+    reviews: 176,
+    career: "元運送会社・物流系登録多数",
+    tags: ["出張封印", "土日OK", "LINE", "物流・業務車"],
+    line: true, form: false,
+    hours: "平日 8:30〜20:00 / 土日 9:00〜17:00",
+    weekend: true,
+    corp: true,
+    badge: null,
+    badgeColor: "",
+    available: true,
+    bio: "元運送会社勤務の経験を活かし、トラック・バン等の業務用車両登録に強み。出張封印は埼玉西部エリア全域対応。",
+    faq: []
+  },
+  {
+    id: 5,
+    name: "高橋 由紀",
+    emoji: "👩‍🏫",
+    color: "#db2777",
+    area: "埼玉県春日部市・杉戸町・幸手市",
+    policeStations: [
+      { name: "春日部警察署", price: 7800, tag: "cheap" },
+      { name: "越谷警察署", price: 8200 },
+    ],
+    services: ["車庫証明", "名義変更"],
+    record: 421,
+    garageRecord: 350,
+    sealRecord: 0,
+    responseTime: "平均2時間",
+    minDays: 3,
+    repeatRate: 73,
+    rating: 4.5,
+    reviews: 62,
+    career: "FP資格保有・個人・相続名義変更に強み",
+    tags: ["相続", "個人対応", "女性", "外国語"],
+    line: true, form: true,
+    hours: "平日 10:00〜17:00",
+    weekend: false,
+    corp: false,
+    badge: null,
+    badgeColor: "",
+    available: false,
+    bio: "個人の方の名義変更・相続による自動車登録変更を丁寧にサポート。英語・韓国語での対応も可能。",
+    faq: []
+  },
+  {
+    id: 6,
+    name: "伊藤 龍太",
+    emoji: "👨‍🔧",
+    color: "#1d4ed8",
+    area: "埼玉県さいたま市・上尾市・桶川市",
+    policeStations: [
+      { name: "大宮警察署", price: 7500, tag: "cheap" },
+      { name: "上尾警察署", price: 7800, tag: "cheap" },
+      { name: "北本警察署", price: 8500 },
+    ],
+    services: ["車庫証明", "出張封印", "OSS", "名義変更"],
+    record: 1456,
+    garageRecord: 980,
+    sealRecord: 380,
+    responseTime: "平均28分",
+    minDays: 1,
+    repeatRate: 89,
+    rating: 4.9,
+    reviews: 204,
+    career: "元陸運局職員・自動車登録10年",
+    tags: ["即日対応", "元陸運局", "OSS", "土日OK", "LINE", "法人"],
+    line: true, form: true,
+    hours: "平日 7:30〜22:00 / 土日 8:00〜20:00",
+    weekend: true,
+    corp: true,
+    badge: "✨ 新着注目",
+    badgeColor: "",
+    available: true,
+    bio: "元陸運局職員として10年間自動車登録業務に従事。手続きの内側を知り尽くした専門家として、最速・最適な対応を実現。法人の月次一括申請も対応可。",
+    faq: [
+      { q: "元陸運局職員とはどういう意味ですか？", a: "国土交通省の運輸支局で実際に登録業務を担当していました。内部フローを熟知しています。" },
+    ]
+  },
+];
+
+// ──────────────────────────────────────────────
+// STATE
+// ──────────────────────────────────────────────
+let compareList = [];
+let currentLawyer = null;
+
+// ──────────────────────────────────────────────
+// RENDER CARDS
+// ──────────────────────────────────────────────
+function renderCards(list) {
+  const grid = document.getElementById('card-grid');
+  document.getElementById('result-num').textContent = list.length;
+  grid.innerHTML = list.map(l => buildCard(l)).join('');
+}
+
+function buildCard(l) {
+  const policePills = l.policeStations.map(p => `
+    <div class="police-row">
+      <span class="police-name">🚔 ${p.name}</span>
+      <span class="police-price">¥${p.price.toLocaleString()}
+        ${p.tag === 'cheap' ? '<span class="price-badge cheap">割安</span>' : ''}
+        ${p.tag === 'high' ? '<span class="price-badge high">高め</span>' : ''}
+      </span>
+    </div>
+  `).join('');
+
+  const tagHtml = l.tags.map(t => {
+    let cls = 'tag-gray';
+    if (t.includes('即日') || t.includes('⚡')) cls = 'tag-orange';
+    else if (t.includes('LINE') || t.includes('土日')) cls = 'tag-blue';
+    else if (t.includes('OSS') || t.includes('法人')) cls = 'tag-green';
+    else if (t.includes('元')) cls = 'tag-yellow';
+    return `<span class="tag ${cls}">${t}</span>`;
+  }).join('');
+
+  const metaPills = [
+    l.weekend ? `<span class="meta-pill ok"><span class="dot"></span>土日対応</span>` : '',
+    l.line ? `<span class="meta-pill ok"><span class="dot"></span>LINE</span>` : '',
+    l.corp ? `<span class="meta-pill ok"><span class="dot"></span>法人対応</span>` : '',
+    l.form ? `<span class="meta-pill ok"><span class="dot"></span>フォーム</span>` : '',
+  ].filter(Boolean).join('');
+
+  const badgeHtml = l.badge ? `<div class="card-badge ${l.badgeColor}">${l.badge}</div>` : '';
+  const availHtml = l.available ? `
+    <div class="avail-now">
+      <div class="pulse"></div>
+      今すぐ対応可能 · 最短${l.minDays === 1 ? '当日' : l.minDays + '日'}
+    </div>` : '';
+
+  // Repeat rate bar
+  const rBar = `<div class="progress-bar mt-1"><div class="progress-fill green" style="width:${l.repeatRate}%"></div></div>`;
+
+  return `
+  <div class="lawyer-card" onclick="openModal(${l.id})">
+    ${badgeHtml}
+    ${availHtml}
+    <div class="card-top">
+      <div class="avatar" style="background:${l.color};">${l.emoji}</div>
+      <div class="card-info">
+        <div class="card-name">${l.name} 行政書士</div>
+        <div class="card-area">📍 ${l.area}</div>
+        <div class="rating-row">
+          <span class="stars">${'★'.repeat(Math.floor(l.rating))}${l.rating % 1 >= 0.5 ? '½' : ''}</span>
+          <span class="rating-num">${l.rating}</span>
+          <span class="review-cnt">(${l.reviews}件)</span>
+          <span class="text-xs text-slate-400 ml-1">· ${l.career.split('・')[0]}</span>
+        </div>
+        <div class="card-tags">${tagHtml}</div>
+      </div>
+    </div>
+    
+    <div class="card-stats">
+      <div class="stat-item">
+        <div class="stat-val">${l.record.toLocaleString()}<span>件</span></div>
+        <div class="stat-label">累計実績</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">${l.responseTime.replace('平均','')}</div>
+        <div class="stat-label">応答速度</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">${l.repeatRate}<span>%</span></div>
+        <div class="stat-label">リピート率${rBar}</div>
+      </div>
+    </div>
+    
+    <div class="police-table">
+      <div class="police-table-title">🚔 警察署別料金（車庫証明）</div>
+      <div class="police-rows">${policePills}</div>
+    </div>
+    
+    <div class="card-meta">${metaPills}<span class="meta-pill">🕐 ${l.hours.split('/')[0].trim()}</span></div>
+    
+    <div class="response-time"><span class="dot"></span>応答 ${l.responseTime}</div>
+    <div class="card-cta">
+      <button class="btn-primary" onclick="event.stopPropagation(); openContact(${l.id})">依頼・相談する</button>
+      ${l.line ? `<button class="btn-line" onclick="event.stopPropagation(); openContact(${l.id})"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>LINE</button>` : ''}
+      <button class="compare-slot" style="width:36px;height:36px;border-radius:8px;font-size:10px;font-weight:700;border:1.5px dashed #cbd5e1;color:#94a3b8;background:white;" 
+        onclick="event.stopPropagation(); toggleCompare(${l.id})" id="cmp-btn-${l.id}" title="比較に追加">比較</button>
+    </div>
+  </div>`;
+}
+
+// ──────────────────────────────────────────────
+// MODAL
+// ──────────────────────────────────────────────
+function openModal(id) {
+  currentLawyer = lawyers.find(l => l.id === id);
+  const l = currentLawyer;
+  document.getElementById('modal-avatar').textContent = l.emoji;
+  document.getElementById('modal-avatar').style.background = l.color;
+  document.getElementById('modal-name').textContent = l.name + ' 行政書士';
+  document.getElementById('modal-area').textContent = '📍 ' + l.area;
+  document.getElementById('modal-tags').innerHTML = l.tags.map(t => `<span class="tag tag-blue">${t}</span>`).join('');
+  switchTab(null, 'profile');
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+function switchTab(el, name) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  else {
+    const tabs = document.querySelectorAll('.modal-tab');
+    tabs[0].classList.add('active');
+  }
+  renderTabContent(name);
+}
+
+function renderTabContent(tab) {
+  const l = currentLawyer;
+  if (!l) return;
+  const body = document.getElementById('modal-body');
+
+  if (tab === 'profile') {
+    body.innerHTML = `
+      <div class="section-label">プロフィール</div>
+      <p class="text-sm leading-relaxed text-slate-600 mb-4">${l.bio}</p>
+      <div class="section-label">実績データ</div>
+      <div class="grid grid-cols-3 gap-3 mb-4">
+        ${[
+          ['累計実績', l.record.toLocaleString()+'件', '#1a6cf7'],
+          ['車庫証明', l.garageRecord.toLocaleString()+'件', '#0d9488'],
+          ['出張封印', l.sealRecord > 0 ? l.sealRecord.toLocaleString()+'件' : '非対応', '#7c3aed'],
+          ['応答速度', l.responseTime, '#ea580c'],
+          ['リピート率', l.repeatRate+'%', '#059669'],
+          ['評価', l.rating + ' (' + l.reviews + '件)', '#d97706'],
+        ].map(([label,val,color]) => `
+          <div class="bg-slate-50 rounded-xl p-3 text-center">
+            <div class="font-black text-base" style="color:${color}">${val}</div>
+            <div class="text-xs text-slate-400 mt-1 font-semibold">${label}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="section-label">経歴・資格</div>
+      <p class="text-sm text-slate-600 mb-4">🏅 ${l.career}</p>
+      <div class="section-label">営業時間</div>
+      <p class="text-sm text-slate-600">🕐 ${l.hours}</p>
+    `;
+  } else if (tab === 'police') {
+    const rows = l.policeStations.map(p => `
+      <tr>
+        <td class="text-sm font-bold text-slate-700">🚔 ${p.name}</td>
+        <td class="text-center">
+          <span class="font-black text-lg text-navy-800">¥${p.price.toLocaleString()}</span>
+          ${p.tag === 'cheap' ? '<span class="price-badge cheap ml-1">割安</span>' : ''}
+        </td>
+        <td class="text-sm text-slate-500">申請代行込み</td>
+        <td><button class="text-xs text-blue-600 font-bold hover:underline" onclick="openContact(${l.id})">依頼する →</button></td>
+      </tr>
+    `).join('');
+    body.innerHTML = `
+      <div class="section-label">警察署別料金表（車庫証明・代行費用）</div>
+      <p class="text-xs text-slate-400 mb-4">※ 証紙代（2,200円）は別途実費。表示は行政書士報酬のみ。</p>
+      <table class="w-full text-sm border-collapse">
+        <thead><tr class="bg-slate-50"><th class="text-left p-3 text-xs font-bold text-slate-400">警察署名</th><th class="p-3 text-xs font-bold text-slate-400">報酬</th><th class="p-3 text-xs font-bold text-slate-400">内容</th><th class="p-3"></th></tr></thead>
+        <tbody class="divide-y divide-slate-100">${rows}</tbody>
+      </table>
+      <div class="mt-4 p-3 bg-blue-50 rounded-xl text-xs text-blue-700 font-semibold">
+        💡 料金は警察署の管轄・書類の難易度により変動します。詳細はお気軽にご相談ください。
+      </div>
+    `;
+  } else if (tab === 'reviews') {
+    const reviews = [
+      { name: "中古車販売 A社", date: "2024年12月", stars: 5, type: "法人", text: "月30件以上を一括でお願いしていますが、ミスなくスピーディーに対応してくれます。LINE一本で完結するので非常に助かっています。" },
+      { name: "個人ユーザー B様", date: "2024年11月", stars: 5, type: "個人", text: "初めての車庫証明でしたが、必要書類を丁寧に教えていただき、3日で完了しました。また利用したいです。" },
+      { name: "引越し業者 C社", date: "2024年10月", stars: 4, type: "法人", text: "業務用バンの出張封印をお願いしました。現場まで来ていただき大変スムーズでした。" },
+    ];
+    body.innerHTML = `
+      <div class="flex items-center gap-3 mb-4 p-4 bg-slate-50 rounded-xl">
+        <div class="text-4xl font-black" style="color:${l.color}">${l.rating}</div>
+        <div>
+          <div class="stars text-xl mb-1">${'★'.repeat(Math.floor(l.rating))}</div>
+          <div class="text-sm text-slate-500">${l.reviews}件のレビュー</div>
+        </div>
+        <div class="ml-auto text-right">
+          <div class="text-sm font-bold text-emerald-600">リピート率 ${l.repeatRate}%</div>
+          <div class="text-xs text-slate-400">継続依頼ユーザー</div>
+        </div>
+      </div>
+      ${reviews.map(r => `
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar">👤</div>
+            <div>
+              <div class="review-name">${r.name}</div>
+              <span class="review-type-tag">${r.type}</span>
+            </div>
+            <div class="review-date">${r.date}</div>
+          </div>
+          <div class="stars text-sm mb-2">${'★'.repeat(r.stars)}</div>
+          <div class="review-text">${r.text}</div>
+        </div>
+      `).join('')}
+    `;
+  } else if (tab === 'flow') {
+    const steps = [
+      { title: "LINEまたはフォームでご連絡", desc: "対応エリア・警察署名・駐車場の住所をお送りください。" },
+      { title: "見積もり・必要書類のご案内", desc: "即日見積もりをお送りします。必要書類リストも合わせてご提示。" },
+      { title: "書類の送付または写真送信", desc: "スマホで撮影した画像のLINE送信でもOK。郵送も対応。" },
+      { title: "申請代行・警察署受付", desc: "書類確認後、翌営業日以降の早い日に申請します。" },
+      { title: "証明書の受取・納品", desc: "受取後、速やかにご指定の方法でお届けします。" },
+    ];
+    body.innerHTML = steps.map((s, i) => `
+      <div class="flow-step">
+        <div class="flow-num">${i + 1}</div>
+        <div class="flow-body"><strong>${s.title}</strong><p>${s.desc}</p></div>
+      </div>
+    `).join('');
+  } else if (tab === 'docs') {
+    body.innerHTML = `
+      <div class="section-label">車庫証明に必要な書類</div>
+      <div class="grid grid-cols-1 gap-2 mb-4">
+        ${[
+          ["自動車保管場所証明申請書", "2通（管轄警察署で入手、またはPDF印刷可）"],
+          ["保管場所の所在図・配置図", "地図と駐車場配置図（スケッチ可）"],
+          ["保管場所使用権原疎明書面", "自認書（自己所有）または使用承諾証明書（賃貸等）"],
+          ["車検証のコピー", "新車の場合は販売証明書のコピー"],
+          ["住民票", "申請者住所の確認用（場合により不要）"],
+        ].map(([title, desc]) => `
+          <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-xl">
+            <span class="text-lg mt-0.5">📄</span>
+            <div><div class="font-bold text-sm">${title}</div><div class="text-xs text-slate-400 mt-0.5">${desc}</div></div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="p-3 bg-orange-50 rounded-xl text-xs text-orange-700 font-semibold">
+        ⚠️ 書類に不備があると申請が遅れます。事前にLINEで写真を送っていただければ確認します。
+      </div>
+    `;
+  } else if (tab === 'faq') {
+    const faqs = l.faq.length > 0 ? l.faq : [{ q: "対応地域はどこですか？", a: "登録エリアの警察署管轄であれば対応可能です。詳しくはお問い合わせください。" }];
+    body.innerHTML = faqs.map(f => `
+      <div class="mb-4 border border-slate-200 rounded-xl overflow-hidden">
+        <div class="bg-blue-50 p-4 font-bold text-sm text-blue-800">Q. ${f.q}</div>
+        <div class="p-4 text-sm text-slate-600 leading-relaxed">A. ${f.a}</div>
+      </div>
+    `).join('');
+  }
+}
+
+// ──────────────────────────────────────────────
+// CONTACT
+// ──────────────────────────────────────────────
+function openContact(id) {
+  const l = lawyers.find(x => x.id === id);
+  currentLawyer = l;
+  document.getElementById('contact-name').textContent = l.name + ' 行政書士 に相談・依頼';
+  document.getElementById('contact-overlay').classList.add('open');
+}
+function openContactSheet() {
+  if (currentLawyer) openContact(currentLawyer.id);
+}
+function closeContactSheet() {
+  document.getElementById('contact-overlay').classList.remove('open');
+}
+function handleContactOverlay(e) {
+  if (e.target === document.getElementById('contact-overlay')) closeContactSheet();
+}
+
+// ──────────────────────────────────────────────
+// COMPARE
+// ──────────────────────────────────────────────
+function toggleCompare(id) {
+  const btn = document.getElementById('cmp-btn-' + id);
+  if (compareList.includes(id)) {
+    compareList = compareList.filter(x => x !== id);
+    if (btn) { btn.style.background='white'; btn.style.borderColor='#cbd5e1'; btn.style.color='#94a3b8'; btn.textContent='比較'; }
+  } else {
+    if (compareList.length >= 3) { alert('比較は最大3名までです'); return; }
+    compareList.push(id);
+    if (btn) { btn.style.background='#1a6cf7'; btn.style.borderColor='#1a6cf7'; btn.style.color='white'; btn.textContent='✓'; }
+  }
+  updateCompareBar();
+}
+
+function removeCompare(slotIdx) {
+  if (compareList[slotIdx]) {
+    toggleCompare(compareList[slotIdx]);
+  }
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById('compare-bar');
+  if (compareList.length > 0) bar.classList.add('visible');
+  else bar.classList.remove('visible');
+
+  for (let i = 0; i < 3; i++) {
+    const slot = document.getElementById('cslot-' + i);
+    if (compareList[i]) {
+      const l = lawyers.find(x => x.id === compareList[i]);
+      slot.textContent = l.emoji;
+      slot.style.fontSize = '20px';
+      slot.classList.add('filled');
+    } else {
+      slot.textContent = '+';
+      slot.style.fontSize = '10px';
+      slot.classList.remove('filled');
+    }
+  }
+}
+
+function openCompareModal() {
+  if (compareList.length < 2) { alert('2名以上選択してください'); return; }
+  const sel = compareList.map(id => lawyers.find(l => l.id === id));
+  const rows = [
+    ['評価', l => `<span class="stars">★</span> ${l.rating} (${l.reviews}件)`],
+    ['累計実績', l => l.record.toLocaleString() + '件'],
+    ['車庫証明', l => l.garageRecord.toLocaleString() + '件'],
+    ['出張封印', l => l.sealRecord > 0 ? l.sealRecord.toLocaleString() + '件' : '<span class="text-slate-300">非対応</span>'],
+    ['応答速度', l => l.responseTime],
+    ['最短対応', l => l.minDays === 1 ? '<span class="cmp-best">当日</span>' : l.minDays + '日'],
+    ['リピート率', l => `<strong>${l.repeatRate}%</strong>`],
+    ['土日対応', l => l.weekend ? '<span class="cmp-best">✓ 対応</span>' : '×'],
+    ['LINE対応', l => l.line ? '<span class="cmp-best">✓</span>' : '×'],
+    ['法人対応', l => l.corp ? '<span class="cmp-best">✓</span>' : '×'],
+    ['料金目安', l => '¥' + Math.min(...l.policeStations.map(p => p.price)).toLocaleString() + '〜'],
+  ];
+
+  const headerRow = `<tr><th></th>${sel.map(l => `<th><div class="cmp-avatar" style="background:${l.color}">${l.emoji}</div><div class="cmp-name">${l.name}</div></th>`).join('')}</tr>`;
+  const dataRows = rows.map(([label, fn]) => `<tr><td>${label}</td>${sel.map(l => `<td class="text-center text-sm font-semibold">${fn(l)}</td>`).join('')}</tr>`).join('');
+  const ctaRow = `<tr><td></td>${sel.map(l => `<td class="text-center"><button class="btn-primary" onclick="openContact(${l.id});closeCompareModal()">依頼する</button></td>`).join('')}</tr>`;
+
+  document.getElementById('compare-table').innerHTML = headerRow + dataRows + ctaRow;
+  document.getElementById('compare-modal-overlay').classList.add('open');
+}
+
+function closeCompareModal() {
+  document.getElementById('compare-modal-overlay').classList.remove('open');
+}
+function handleCompareOverlay(e) {
+  if (e.target === document.getElementById('compare-modal-overlay')) closeCompareModal();
+}
+
+// ──────────────────────────────────────────────
+// FILTER / SORT / SEARCH
+// ──────────────────────────────────────────────
+let activeFilters = { nowavail: true };
+let activeSort = 'recommend';
+
+function toggleChip(el, key) {
+  if (activeFilters[key]) {
+    delete activeFilters[key];
+    el.classList.remove('active', 'active-green', 'active-orange');
+  } else {
+    activeFilters[key] = true;
+    el.classList.add('active');
+  }
+  applyFilters();
+}
+
+function setSort(el, key) {
+  document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  activeSort = key;
+  applyFilters();
+}
+
+function doSearch() { applyFilters(); }
+
+function applyFilters() {
+  let list = [...lawyers];
+
+  // filter chips
+  if (activeFilters.nowavail) list = list.filter(l => l.available || l.minDays === 1);
+  if (activeFilters.weekend) list = list.filter(l => l.weekend);
+  if (activeFilters.line) list = list.filter(l => l.line);
+  if (activeFilters.corp) list = list.filter(l => l.corp);
+  if (activeFilters.oss) list = list.filter(l => l.services.includes('OSS'));
+  if (activeFilters.female) list = list.filter(l => l.tags.some(t => t.includes('女性')));
+  if (activeFilters.english) list = list.filter(l => l.tags.some(t => t.includes('外国語')));
+  if (activeFilters.cheap) list = list.filter(l => Math.min(...l.policeStations.map(p => p.price)) <= 8000);
+
+  // sort
+  if (activeSort === 'cheap') list.sort((a, b) => Math.min(...a.policeStations.map(p => p.price)) - Math.min(...b.policeStations.map(p => p.price)));
+  if (activeSort === 'record') list.sort((a, b) => b.record - a.record);
+  if (activeSort === 'speed') list.sort((a, b) => {
+    const parse = t => parseFloat(t.replace(/[^0-9.]/g, '')) * (t.includes('時間') ? 60 : 1);
+    return parse(a.responseTime) - parse(b.responseTime);
+  });
+  if (activeSort === 'deadline') list.sort((a, b) => a.minDays - b.minDays);
+  if (activeSort === 'repeat') list.sort((a, b) => b.repeatRate - a.repeatRate);
+  if (activeSort === 'recommend') list.sort((a, b) => (b.rating * 0.4 + b.repeatRate * 0.006 + b.record * 0.0001) - (a.rating * 0.4 + a.repeatRate * 0.006 + a.record * 0.0001));
+
+  renderCards(list);
+}
+
+// ──────────────────────────────────────────────
+// COMPARE MODE TOGGLE
+// ──────────────────────────────────────────────
+function toggleCompareMode() {}
+
+// ──────────────────────────────────────────────
+// INIT
+// ──────────────────────────────────────────────
+applyFilters();
+</script>
+
+<!-- FOOTER -->
+<footer style="background:var(--navy);color:rgba(255,255,255,0.5);text-align:center;font-size:12px;padding:24px;margin-top:40px;">
+  シャコメイト – 車庫証明・出張封印・自動車登録の行政書士マッチングプラットフォーム<br>
+  <span style="font-size:10px;">© 2025 SHAKOMATE. MVP モックアップ – UI/UX検証用</span>
+</footer>
+</body>
+</html>
